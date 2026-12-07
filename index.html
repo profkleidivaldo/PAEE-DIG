@@ -106,25 +106,74 @@
   #toast.show{opacity:1}
   #toast.err{background:var(--err)}
   .loading{padding:60px;text-align:center;color:var(--muted)}
-  /* impressão */
+  /* navegação por seções */
+  .secnav{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+  .secnav a{color:#fff;text-decoration:none;font-size:13px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:3px 11px}
+  .secnav a:hover{background:rgba(255,255,255,.28)}
+  header.top #navbar{min-height:0;padding-top:0;padding-bottom:8px}
+  #navbar:empty{display:none}
+  .card,#s5{scroll-margin-top:120px}
+  /* formulário do PAEE */
+  .lblrow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}
+  .lblrow:empty{display:none}
+  .frow{display:grid;grid-template-columns:220px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+  .fl{font-weight:600;font-size:13px;color:#344054}
+  .opts{display:flex;flex-direction:column;gap:5px}
+  .opts.cols2{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:6px 0 14px;align-items:start}
+  .opt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+  .opt label{display:flex;gap:7px;align-items:flex-start;cursor:pointer}
+  .opt input[type=radio],.opt input[type=checkbox]{margin-top:3px;width:16px;height:16px;flex:none}
+  .ctl.mini{width:auto;min-width:200px;flex:1;max-width:340px;padding:4px 8px;font-size:13.5px}
+  .sub{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:#fcfcfb}
+  .subh{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;margin-bottom:6px;cursor:pointer}
+  .subh input{width:16px;height:16px}
+  h3.sub3{font-size:14px;margin:18px 0 4px;color:var(--brand-d)}
+  details.extra{margin-top:12px;border:1px dashed #cfd4dc;border-radius:10px;padding:8px 12px;background:#faf9f6}
+  details.extra summary{cursor:pointer;font-weight:600;font-size:13.5px;color:#344054}
+  .mt{margin-top:12px}
+  @media(max-width:820px){.frow{grid-template-columns:1fr}.opts.cols2{grid-template-columns:1fr}}
+  /* impressão (layout do documento oficial do PAEE) */
   #printArea{display:none}
   @media print{
-    body{background:#fff;font-size:10pt}
+    html,body{background:#fff}
+    body{font:9.5pt/1.25 Arial,Helvetica,sans-serif;color:#000}
     header.top,main,#toast,.overlay{display:none!important}
     #printArea{display:block}
-    #printArea h1{font-size:13pt;text-align:center;margin:0 0 4px}
-    #printArea h2{font-size:11pt;background:#9fc5e8;padding:3px 6px;margin:12px 0 0;border:1px solid #666}
-    #printArea table{width:100%;border-collapse:collapse;table-layout:fixed}
-    #printArea th{background:#cfe2f3;font-size:9pt;border:1px solid #666;padding:3px}
-    #printArea td{border:1px solid #666;padding:4px;vertical-align:top;font-size:9pt;white-space:pre-wrap;word-wrap:break-word}
-    #printArea .info td{background:#fff}
-    #printArea .info td.k{background:#cfe2f3;font-weight:bold;width:15%}
-    @page{size:A4 landscape;margin:10mm}
+    #printArea *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #printArea .ph{text-align:center;margin:0 0 6px}
+    #printArea .brasao{height:15mm;display:block;margin:0 auto 3px}
+    #printArea .pt{font-weight:bold;font-size:11pt;max-width:92%;margin:0 auto 8px}
+    table.doc{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:-1px}
+    table.doc.gap{margin-top:8px}
+    table.doc td,table.doc th{border:1px solid #000;padding:2px 5px;vertical-align:top;text-align:left;font-weight:normal;overflow-wrap:anywhere}
+    table.doc thead{display:table-header-group}
+    table.doc tr{break-inside:auto}
+    .pw{white-space:pre-wrap}
+    .just{text-align:justify!important}
+    .band{background:#d9d9d9!important;font-weight:bold!important}
+    .cb{background:#9fc5e8!important;font-weight:bold!important;text-align:center!important}
+    .cl{background:#9fc5e8!important;font-weight:bold!important}
+    .ch{background:#cfe2f3!important}
+    .fin{background:#c9daf8!important}
+    .ctr{text-align:center!important}
+    .v{font-weight:bold}
+    .ind{margin-left:16px}
+    .ah{margin-top:6px}
+    .ah:first-child{margin-top:0}
+    .acao{margin-bottom:6px}
+    .min{height:12mm}
+    td.sig{height:10mm}
+    table.doc tr:has(td.cl),table.doc tr:has(td.cb),table.doc tr:has(td.fin){break-after:avoid}
+    .brk + table.doc{margin-top:0}
+    .blank{display:inline-block;min-width:60mm;border-bottom:1px solid #000;height:1em;vertical-align:bottom}
+    .brk{break-before:page;height:0}
+    .obsbox{border:1.5px solid #000;padding:3px 6px;margin:8px 4% 0;font-size:9pt}
+    @page{size:A4 landscape;margin:12mm 12mm 16mm 12mm}
   }
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap" id="topbar"></div></header>
+<header class="top"><div class="wrap" id="topbar"></div><div class="wrap" id="navbar"></div></header>
 <main><div class="wrap" id="app"><div class="loading">Carregando o catálogo da BNCC…</div></div></main>
 <div id="toast"></div>
 <div id="printArea"></div>
@@ -213,16 +262,58 @@ function confirmar(titulo, msg, ok) {
 function autosize(t) { t.style.height = 'auto'; t.style.height = Math.max(t.scrollHeight + 2, 110) + 'px'; }
 
 /* ============================ estado ============================ */
-var ORDEM = ['Língua Portuguesa', 'Matemática', 'Ciências', 'História', 'Geografia', 'Arte', 'Educação Física', 'Ensino Religioso', 'Língua Inglesa'];
+var ORDEM = ['Língua Portuguesa', 'Matemática', 'História', 'Geografia', 'Ciências', 'Arte', 'Educação Física', 'Ensino Religioso', 'Língua Inglesa'];
+var ROTULO = { 'Arte': 'Artes' };   // nome do componente como aparece no documento oficial
+function rotComp(c) { return ROTULO[c] || c; }
+var TIPOS = [
+  ['caa', 'Comunicação Alternativa e Aumentativa – CAA.'],
+  ['mentais', 'Atividades de desenvolvimento das habilidades mentais superiores (memória, atenção, concentração, raciocínio, imaginação, pensamento e linguagem)'],
+  ['libras', 'Ensino de LIBRAS.'],
+  ['braille', 'Ensino do Sistema Braille e do soroban.'],
+  ['orientacao', 'Orientação e mobilidade.'],
+  ['enriquecimento', 'Enriquecimento curricular.'],
+  ['informatica', 'Informática acessível.'],
+  ['pessoais', 'Desenvolvimento de habilidades pessoais (lideranças, organização, criatividade, etc).']
+];
+var SECOES = [['s1', '1 · Identificação'], ['s2', '2 · Histórico'], ['s3', '3 · Organização do atendimento'], ['s4', '4 · Atendimento em SRM'], ['s5', '5 · Adaptações curriculares'], ['s6', '6 · Avaliação final']];
 var BNCC = null, CFG = {}, PLANOS = [], plano = null, dirty = false, saving = false, saveTimer = null;
 var tabAtual = ORDEM[0], anoBncc = 4, selecao = {}, buscaPick = '', agrupar = false, cancelarIA = false, iaAtiva = {};
 
+function mesAno(d) {
+  var m = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+  return m[d.getMonth()] + ' de ' + d.getFullYear();
+}
+/* Completa um plano (possivelmente antigo) com os campos padrão, sem apagar nada do que já existe. */
+function mesclar(def, obj) {
+  var out = Array.isArray(def) ? def.slice() : Object.assign({}, def);
+  if (!obj || typeof obj !== 'object') return out;
+  Object.keys(obj).forEach(function (k) {
+    if (def && def[k] && typeof def[k] === 'object' && !Array.isArray(def[k]) && obj[k] && typeof obj[k] === 'object') out[k] = mesclar(def[k], obj[k]);
+    else out[k] = obj[k];
+  });
+  return out;
+}
 function planoNovo() {
   return {
-    id: '', versao: 1,
-    aluno: { nome: '', anoEscolar: '4º Ano', escola: '', professorAEE: '', periodo: '2º semestre', anoLetivo: new Date().getFullYear() },
+    id: '', versao: 2,
+    aluno: { nome: '', nascimento: '', anoEscolar: '4º Ano', escola: '', professorAEE: '', cuidador: '', interprete: '', periodo: '2º semestre', anoLetivo: new Date().getFullYear(), dataElaboracao: mesAno(new Date()) },
+    historico: '',
     perfil: { necessidades: '', interesses: '', nivelAtual: '', apoios: '', estimulo: 'moderada' },
-    blocos: [], observacoes: ''
+    organizacao: {
+      local: 'propria', localOutra: '',
+      frequencia: '', frequenciaOutras: '',
+      tempo: '', tempoOutras: '',
+      forma: '', formaOutra: '',
+      profissionais: { fono: false, psico: false, social: false, medica: false, medicaQual: '', outro: false, outroQual: '' },
+      acoes: { escola: { on: true, texto: '' }, familia: { on: true, texto: '' }, social: { on: true, texto: '' } }
+    },
+    srm: {
+      areas: { cognitiva: { on: true, texto: '' }, motora: { on: true, texto: '' }, social: { on: true, texto: '' } },
+      tipos: { caa: false, mentais: false, libras: false, braille: false, orientacao: false, enriquecimento: false, informatica: false, pessoais: false, outras: false, outrasQuais: '' },
+      metodologia: '', recursos: '', criterios: ''
+    },
+    blocos: [], observacoes: '',
+    avaliacao: { porComponente: {}, geral: '', recomendacoes: '', data: '' }
   };
 }
 function anoNumero(txt) { var m = /(\d)/.exec(txt || ''); return m ? Number(m[1]) : 4; }
@@ -240,6 +331,7 @@ document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey)
 
 /* ============================ início ============================ */
 function init() {
+  try { new Image().src = 'img/brasao-ro.png'; } catch (e) { }
   Promise.all([srv('getBncc'), srv('getConfig'), srv('listarPlanos')]).then(function (r) {
     BNCC = r[0]; CFG = r[1]; PLANOS = r[2];
     ORDEM = ORDEM.filter(function (c) { return BNCC[c]; }).concat(Object.keys(BNCC).filter(function (c) { return ORDEM.indexOf(c) < 0; }));
@@ -252,7 +344,7 @@ function init() {
 }
 
 /* ============================ lista de planos ============================ */
-function barra(conteudo) { var t = $('#topbar'); t.innerHTML = ''; add(t, conteudo); }
+function barra(conteudo) { var t = $('#topbar'); t.innerHTML = ''; add(t, conteudo); var nv = $('#navbar'); if (nv) nv.innerHTML = ''; }
 
 function telaLista() {
   plano = null; dirty = false;
@@ -314,9 +406,8 @@ function testarIA() {
 
 /* ============================ editor ============================ */
 function abrirEditor(p) {
-  plano = p; dirty = false; selecao = {}; buscaPick = '';
-  plano.aluno = Object.assign(planoNovo().aluno, plano.aluno || {});
-  plano.perfil = Object.assign(planoNovo().perfil, plano.perfil || {});
+  plano = mesclar(planoNovo(), p); plano.versao = 2;
+  dirty = false; selecao = {}; buscaPick = '';
   plano.blocos = plano.blocos || [];
   anoBncc = anoNumero(plano.aluno.anoEscolar);
   tabAtual = (plano.blocos[0] && plano.blocos[0].componente) || ORDEM[0];
@@ -365,11 +456,77 @@ function exportar() {
 
 function campoTexto(rotulo, obj, chave, opts) {
   opts = opts || {};
-  var el = opts.linha ? h('input', { type: 'text', value: obj[chave] || '', placeholder: opts.ph || '' }) : h('textarea', { rows: opts.rows || 3, placeholder: opts.ph || '' });
+  var el = opts.linha ? h('input', { type: opts.tipo || 'text', value: obj[chave] || '', placeholder: opts.ph || '' }) : h('textarea', { rows: opts.rows || 3, placeholder: opts.ph || '' });
   if (!opts.linha) { el.value = obj[chave] || ''; }
-  el.addEventListener('input', function () { obj[chave] = el.value; if (!opts.linha) autosize(el); marcarSujo(); if (opts.aoMudar) opts.aoMudar(el.value); });
+  var bia = null;
+  function rotIA() { if (bia) bia.textContent = String(el.value || '').trim() ? '✨ Revisar com IA' : '✨ Gerar com IA'; }
+  el.addEventListener('input', function () { obj[chave] = el.value; if (!opts.linha) autosize(el); marcarSujo(); rotIA(); if (opts.aoMudar) opts.aoMudar(el.value); });
   if (!opts.linha) setTimeout(function () { autosize(el); }, 0);
-  return h('label', { class: 'f' + (opts.cls ? ' ' + opts.cls : '') }, rotulo, el);
+  var topo = null;
+  if (opts.ia) { bia = btnIA(obj, chave, el, opts.ia, opts.extra, rotIA); topo = h('span', { class: 'lblrow' }, h('span', { text: rotulo }), bia); rotIA(); }
+  return h('label', { class: 'f' + (opts.cls ? ' ' + opts.cls : '') }, topo || rotulo, el);
+}
+/* Botão de IA de um campo de texto: com o campo vazio, gera a partir do perfil; com texto, corrige e deixa mais pedagógico. */
+function btnIA(obj, chave, el, secao, extra, rotIA) {
+  var b = h('button', { type: 'button', class: 'btn ai small', title: 'Campo vazio: gera o texto a partir do perfil. Campo preenchido: corrige a ortografia e deixa o texto mais pedagógico, sem acrescentar fatos.' });
+  b.addEventListener('click', function (e) {
+    e.preventDefault();
+    var rascunho = String(obj[chave] || '').trim();
+    b.disabled = true; b.textContent = 'Gerando…';
+    srv('gerarTexto', {
+      secao: secao, rascunho: rascunho,
+      aluno: { anoEscolar: plano.aluno.anoEscolar, periodo: plano.aluno.periodo },
+      perfil: plano.perfil, historico: plano.historico,
+      extra: (typeof extra === 'function' ? extra() : extra) || ''
+    }).then(function (r) {
+      obj[chave] = r.texto; el.value = r.texto; autosize(el); marcarSujo();
+      toast(rascunho ? 'Texto revisado. Confira antes de salvar.' : 'Texto gerado. Revise e ajuste.');
+    }).catch(function (err) {
+      toast('Erro da IA: ' + err.message, true);
+    }).then(function () { b.disabled = false; if (rotIA) rotIA(); });
+  });
+  return b;
+}
+function ligarTexto(ti, obj, chave, marcar) {
+  ti.addEventListener('input', function () { obj[chave] = ti.value; marcarSujo(); });
+  ti.addEventListener('focus', function () { if (marcar) marcar(); });
+}
+/* Grupo de opções (uma só marcada). opcoes: [{v, t, txt?, ph?}]; txt = campo de texto da opção ("Outras. Quantas?") */
+function grupoRadio(rotulo, obj, chave, opcoes) {
+  var nome = 'r' + uid();
+  var wrap = h('div', { class: 'opts' });
+  opcoes.forEach(function (o) {
+    var rb = h('input', { type: 'radio', name: nome, value: o.v, checked: obj[chave] === o.v });
+    rb.addEventListener('change', function () { obj[chave] = o.v; marcarSujo(); });
+    var linha = h('div', { class: 'opt' }, h('label', null, rb, h('span', { text: o.t })));
+    if (o.txt) {
+      var ti = h('input', { type: 'text', class: 'ctl mini', value: obj[o.txt] || '', placeholder: o.ph || '' });
+      ligarTexto(ti, obj, o.txt, function () { if (obj[chave] !== o.v) { rb.checked = true; obj[chave] = o.v; marcarSujo(); } });
+      linha.appendChild(ti);
+    }
+    wrap.appendChild(linha);
+  });
+  return h('div', { class: 'frow' }, h('div', { class: 'fl', text: rotulo }), wrap);
+}
+/* Caixa de seleção; opts.txt = campo de texto da opção ("Qual?") guardado no mesmo objeto */
+function caixa(rotulo, obj, chave, opts) {
+  opts = opts || {};
+  var cb = h('input', { type: 'checkbox', checked: !!obj[chave] });
+  cb.addEventListener('change', function () { obj[chave] = cb.checked; marcarSujo(); });
+  var linha = h('div', { class: 'opt' }, h('label', null, cb, h('span', { text: rotulo })));
+  if (opts.txt) {
+    var ti = h('input', { type: 'text', class: 'ctl mini', value: obj[opts.txt] || '', placeholder: opts.ph || '' });
+    ligarTexto(ti, obj, opts.txt, function () { if (!obj[chave]) { cb.checked = true; obj[chave] = true; marcarSujo(); } });
+    linha.appendChild(ti);
+  }
+  return linha;
+}
+/* Bloco com caixa "ligado" e texto (ações no âmbito da escola/família/social; áreas cognitiva/motora/social) */
+function blocoLigado(rotulo, obj, iaKey, ph) {
+  var cb = h('input', { type: 'checkbox', checked: !!obj.on });
+  cb.addEventListener('change', function () { obj.on = cb.checked; marcarSujo(); });
+  return h('div', { class: 'sub' }, h('label', { class: 'subh' }, cb, h('span', { text: rotulo })),
+    campoTexto('', obj, 'texto', { rows: 4, ia: iaKey, ph: ph || '' }));
 }
 function seletor(rotulo, obj, chave, opcoes, aoMudar) {
   var s = h('select', null, opcoes.map(function (o) { var v = Array.isArray(o) ? o[0] : o, t = Array.isArray(o) ? o[1] : o; return h('option', { value: v, text: t, selected: obj[chave] === v }); }));
@@ -377,34 +534,130 @@ function seletor(rotulo, obj, chave, opcoes, aoMudar) {
   return h('label', { class: 'f' }, rotulo, s);
 }
 
+function desenharNav() {
+  var nv = $('#navbar'); if (!nv) return; nv.innerHTML = '';
+  nv.appendChild(h('div', { class: 'secnav' }, SECOES.map(function (s) {
+    return h('a', { href: '#' + s[0], onclick: function (e) { e.preventDefault(); var el = document.getElementById(s[0]); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, s[1]);
+  })));
+}
+
 function desenharEditor() {
-  desenharTopo();
+  desenharTopo(); desenharNav();
   var app = $('#app'); app.innerHTML = '';
   if (!CFG.temChave) app.appendChild(h('div', { class: 'banner warn', text: 'Chave da Groq não configurada: defina GROQ_API_KEY nas Propriedades do script para usar a IA.' }));
-  var a = plano.aluno, pf = plano.perfil;
+  var a = plano.aluno, pf = plano.perfil, o = plano.organizacao, s = plano.srm, av = plano.avaliacao, prof = o.profissionais;
   var anos = ['1º Ano', '2º Ano', '3º Ano', '4º Ano', '5º Ano', '6º Ano', '7º Ano', '8º Ano', '9º Ano'];
-  app.appendChild(h('div', { class: 'card' }, h('h2', { text: '1. Identificação' }),
-    h('div', { class: 'grid g4', style: 'margin-top:10px' },
+
+  /* 1. Identificação */
+  app.appendChild(h('div', { class: 'card', id: 's1' }, h('h2', { text: '1. Identificação' }),
+    h('div', { class: 'grid g3', style: 'margin-top:10px' },
       campoTexto('Nome do estudante *', a, 'nome', { linha: true, aoMudar: function (v) { $('#titulo').textContent = v ? 'Plano de ' + v : 'Novo plano'; } }),
-      seletor('Ano escolar', a, 'anoEscolar', anos, function (v) { anoBncc = anoNumero(v); desenharComponentes(); }),
-      campoTexto('Escola', a, 'escola', { linha: true }),
-      campoTexto('Professor(a) do AEE', a, 'professorAEE', { linha: true }),
+      campoTexto('Data de nascimento', a, 'nascimento', { linha: true, tipo: 'date' }),
       seletor('Período do plano', a, 'periodo', ['1º semestre', '2º semestre', '1º trimestre', '2º trimestre', '3º trimestre', 'Anual']),
-      campoTexto('Ano letivo', a, 'anoLetivo', { linha: true }))));
-  app.appendChild(h('div', { class: 'card' }, h('h2', { text: '2. Perfil do estudante (usado pela IA)' }),
-    h('p', { class: 'hint', text: 'Quanto mais específico, melhor o texto gerado. Evite escrever dados que identifiquem o estudante (nome completo, documentos, endereço): este texto é enviado à IA.' }),
-    h('div', { class: 'grid g2', style: 'margin-top:10px' },
-      campoTexto('Necessidades e dificuldades', pf, 'necessidades', { rows: 4, ph: 'Ex.: dificuldade de atenção e de iniciar tarefas; troca letras na fala; precisa de mediação para se organizar…' }),
-      campoTexto('Interesses e potencialidades', pf, 'interesses', { rows: 4, ph: 'Ex.: gosta de correr e jogar bola; responde bem a jogos e desafios…' }),
-      campoTexto('Nível atual / o que já aprendeu', pf, 'nivelAtual', { rows: 3, ph: 'Ex.: soma e subtrai com material concreto; ainda não alcançou o milhar…' }),
-      campoTexto('Apoios que funcionam', pf, 'apoios', { rows: 3, ph: 'Ex.: instruções curtas, apoio visual, pausas com movimento, reforço positivo…' })),
-    h('div', { class: 'grid g3', style: 'margin-top:12px' },
-      seletor('Nível de estímulo desejado', pf, 'estimulo', [['consolidacao', 'Consolidar o que já sabe'], ['moderada', 'Avançar gradualmente'], ['ampliada', 'Ampliar o estímulo (mais desafios)']]))));
-  app.appendChild(h('div', { class: 'card', id: 'compCard' }));
+      campoTexto('Escola', a, 'escola', { linha: true }),
+      seletor('Ano escolar', a, 'anoEscolar', anos, function (v) { anoBncc = anoNumero(v); desenharComponentes(); }),
+      campoTexto('Data da elaboração', a, 'dataElaboracao', { linha: true, ph: 'Ex.: Fevereiro de 2026' }),
+      campoTexto('Professor(a) de Sala de Recursos Multifuncionais', a, 'professorAEE', { linha: true }),
+      campoTexto('Profissional de apoio/cuidador (quando houver)', a, 'cuidador', { linha: true }),
+      campoTexto('Intérprete de LIBRAS (quando houver)', a, 'interprete', { linha: true }),
+      campoTexto('Ano letivo', a, 'anoLetivo', { linha: true })),
+    h('p', { class: 'hint', style: 'margin-top:8px', text: 'Na impressão, o "Período de execução do plano" (Trimestral/Semestral) é marcado conforme o período escolhido.' })));
+
+  /* 2. Histórico */
+  app.appendChild(h('div', { class: 'card', id: 's2' }, h('h2', { text: '2. Breve histórico do aluno e suas necessidades identificadas na avaliação' }),
+    h('p', { class: 'hint', text: 'Evite nome completo, documentos e endereço: este texto pode ser enviado à IA quando você usar os botões ✨.' }),
+    h('div', { style: 'margin-top:8px' }, campoTexto('', plano, 'historico', { rows: 7, ia: 'historico', ph: 'Ex.: processo de alfabetização, participação nas atividades, aspectos sociais, estratégias que mais contribuíram para o desenvolvimento…' })),
+    h('details', { class: 'extra', open: !!(pf.nivelAtual || pf.apoios) },
+      h('summary', { text: 'Dados complementares para a IA (não saem na impressão)' }),
+      h('div', { class: 'grid g2', style: 'margin-top:10px' },
+        campoTexto('Nível atual / o que já aprendeu', pf, 'nivelAtual', { rows: 3, ph: 'Ex.: soma e subtrai com material concreto; ainda não alcançou o milhar…' }),
+        campoTexto('Apoios que funcionam', pf, 'apoios', { rows: 3, ph: 'Ex.: instruções curtas, apoio visual, pausas com movimento, reforço positivo…' }),
+        seletor('Nível de estímulo desejado', pf, 'estimulo', [['consolidacao', 'Consolidar o que já sabe'], ['moderada', 'Avançar gradualmente'], ['ampliada', 'Ampliar o estímulo (mais desafios)']])))));
+
+  /* 3. Organização do atendimento */
+  app.appendChild(h('div', { class: 'card', id: 's3' }, h('h2', { text: '3. Organização do atendimento' }),
+    h('div', { style: 'margin-top:8px' },
+      grupoRadio('Local do AEE', o, 'local', [
+        { v: 'propria', t: 'Sala de Recursos Multifuncionais da própria Escola.' },
+        { v: 'outra', t: 'Sala de Recursos Multifuncionais de outra Escola.', txt: 'localOutra', ph: 'Qual instituição especializada?' }]),
+      grupoRadio('Frequência semanal', o, 'frequencia', [
+        { v: '1', t: '1 vez na Sala de Recursos Multifuncionais.' },
+        { v: '2', t: '2 vezes na Sala de Recursos Multifuncionais.' },
+        { v: '3', t: '3 vezes na Sala de Recursos Multifuncionais.' },
+        { v: 'outras', t: 'Outras. Quantas?', txt: 'frequenciaOutras', ph: 'Quantas?' }]),
+      grupoRadio('Tempo de atendimento', o, 'tempo', [
+        { v: '2h', t: '2 horas por dia.' },
+        { v: '4h', t: '4 horas por dia.' },
+        { v: 'outras', t: 'Outras. Quantas?', txt: 'tempoOutras', ph: 'Quantas?' }]),
+      grupoRadio('Forma de atendimento', o, 'forma', [
+        { v: 'individual', t: 'Individual em Sala de Recursos Multifuncionais.' },
+        { v: 'grupo', t: 'Em grupo na Sala de Recursos Multifuncionais.' },
+        { v: 'outra', t: 'Outra forma. Qual?', txt: 'formaOutra', ph: 'Qual?' }]),
+      h('div', { class: 'frow' },
+        h('div', { class: 'fl' }, 'Outros profissionais envolvidos', h('div', { class: 'hint', text: '(fora da escola)' })),
+        h('div', { class: 'opts' },
+          caixa('Fonoaudiologia', prof, 'fono'),
+          caixa('Psicologia', prof, 'psico'),
+          caixa('Assistência Social', prof, 'social'),
+          caixa('Área médica. Qual?', prof, 'medica', { txt: 'medicaQual', ph: 'Qual?' }),
+          caixa('Outro. Qual?', prof, 'outro', { txt: 'outroQual', ph: 'Qual?' })))),
+    h('h3', { class: 'sub3', text: 'Ações necessárias para atender às necessidades educacionais especiais' }),
+    blocoLigado('No âmbito da escola:', o.acoes.escola, 'acaoEscola', 'Ex.: presença do cuidador, atendimento na SRM, adaptações, ambiente com menos ruído…'),
+    blocoLigado('No âmbito da família:', o.acoes.familia, 'acaoFamilia', 'Ex.: reforçar rotinas em casa, diálogo com a escola, frequência regular…'),
+    blocoLigado('No âmbito social:', o.acoes.social, 'acaoSocial', 'Ex.: convivência em espaços estruturados, atividades em grupo com apoio de um adulto…')));
+
+  /* 4. Atendimento em Sala de Recursos Multifuncionais */
+  app.appendChild(h('div', { class: 'card', id: 's4' }, h('h2', { text: '4. Atendimento em Sala de Recursos Multifuncionais' }),
+    h('h3', { class: 'sub3', text: 'Áreas a serem trabalhadas (objetivos que pretende alcançar com o aluno, em cada área no AEE)' }),
+    blocoLigado('Cognitiva:', s.areas.cognitiva, 'areaCognitiva'),
+    blocoLigado('Motora:', s.areas.motora, 'areaMotora'),
+    blocoLigado('Social:', s.areas.social, 'areaSocial'),
+    h('h3', { class: 'sub3', text: 'Tipo de atividades oferecidas (atividades próprias do AEE que pretende desenvolver com o aluno)' }),
+    h('div', { class: 'opts cols2' },
+      TIPOS.map(function (t) { return caixa(t[1], s.tipos, t[0]); }),
+      caixa('Outras? Quais:', s.tipos, 'outras', { txt: 'outrasQuais', ph: 'Quais?' })),
+    h('div', { class: 'grid g2' },
+      campoTexto('Necessidades educacionais identificadas', pf, 'necessidades', { rows: 6, ia: 'necessidades', ph: 'Ex.: apoio contínuo na alfabetização, regulação emocional, comunicação…' }),
+      campoTexto('Áreas de interesses ou talento', pf, 'interesses', { rows: 6, ia: 'interesses', ph: 'Ex.: desenho, pintura, jogos, música, movimento…' })),
+    h('p', { class: 'hint', text: 'Esses dois campos também orientam a IA ao gerar os conteúdos da seção 5.' }),
+    h('div', { class: 'grid g3 mt' },
+      campoTexto('Metodologia de trabalho (plano de ação metodológico no AEE)', s, 'metodologia', { rows: 9, ia: 'metodologia' }),
+      campoTexto('Recursos, materiais e equipamentos necessários', s, 'recursos', { rows: 9, ia: 'recursos' }),
+      campoTexto('Critérios de avaliação do desempenho no AEE', s, 'criterios', { rows: 9, ia: 'criterios' }))));
+
+  /* 5. Adaptações curriculares (+ Observações) */
+  app.appendChild(h('div', { id: 's5' },
+    h('div', { class: 'card', id: 'compCard' }),
+    h('div', { class: 'card' }, h('h2', { text: 'Observações' }),
+      h('div', { style: 'margin-top:8px' }, campoTexto('', plano, 'observacoes', { rows: 3, ph: 'Observações sobre as adaptações curriculares, combinados com a família, etc.' })))));
   desenharComponentes();
-  app.appendChild(h('div', { class: 'card' }, h('h2', { text: '4. Observações gerais' }),
-    h('div', { style: 'margin-top:8px' }, campoTexto('', plano, 'observacoes', { rows: 3, ph: 'Observações para a equipe, combinados com a família, etc.' }))));
+
+  /* 6. Avaliação ao final da aplicação do plano */
+  app.appendChild(h('div', { class: 'card', id: 's6' }, h('h2', { text: '6. Avaliação ao final da aplicação do plano' }),
+    h('p', { class: 'hint', text: 'Avaliação do período (relatório final): no final do período, descreva as conquistas do aluno e quais objetivos foram alcançados no AEE e no seu desenvolvimento escolar como um todo.' }),
+    h('div', { id: 'avalComp' }),
+    h('div', { class: 'mt' }, campoTexto('Avaliação geral', av, 'geral', { rows: 8, ia: 'avaliacaoGeral', ph: 'Cole aqui suas anotações: a IA corrige a ortografia e deixa o texto mais pedagógico.' })),
+    h('div', { class: 'mt' }, campoTexto('Recomendações finais', av, 'recomendacoes', { rows: 6, ia: 'recomendacoes' })),
+    h('div', { class: 'grid g3 mt' }, campoTexto('Data', av, 'data', { linha: true, tipo: 'date' })),
+    h('p', { class: 'hint', style: 'margin-top:8px', text: 'As assinaturas do professor do AEE e do coordenador pedagógico saem em branco na impressão.' })));
+  desenharAvaliacao();
   atualizarStatus();
+}
+
+/* avaliação por componente curricular: só aparecem os componentes que têm conteúdo na seção 5 */
+function desenharAvaliacao() {
+  var box = $('#avalComp'); if (!box) return;
+  box.innerHTML = '';
+  var comps = ORDEM.filter(function (c) { return contar(c) > 0; });
+  if (!comps.length) { box.appendChild(h('p', { class: 'hint', text: 'Adicione conteúdos na seção 5 para escrever também a avaliação por componente curricular (opcional).' })); return; }
+  box.appendChild(h('div', { class: 'hint', text: 'Avaliação por componente curricular (opcional):' }));
+  comps.forEach(function (c) {
+    var objs = plano.blocos.filter(function (b) { return b.componente === c; }).map(function (b) { return b.objeto || b.referencia || ''; }).filter(Boolean).join('; ');
+    box.appendChild(h('div', { style: 'margin-top:8px' }, campoTexto(rotComp(c), plano.avaliacao.porComponente, c, {
+      rows: 4, ia: 'avaliacaoComponente',
+      extra: function () { return 'Componente curricular: ' + rotComp(c) + '. Conteúdos trabalhados: ' + objs; }
+    })));
+  });
 }
 
 function contar(comp) { return plano.blocos.filter(function (b) { return b.componente === comp; }).length; }
@@ -412,7 +665,8 @@ function contar(comp) { return plano.blocos.filter(function (b) { return b.compo
 function desenharComponentes() {
   var card = $('#compCard'); if (!card) return;
   card.innerHTML = '';
-  card.appendChild(h('h2', { text: '3. Conteúdos, habilidades da BNCC e adaptações por componente' }));
+  card.appendChild(h('h2', { text: '5. Adaptações necessárias na sala comum (curriculares)' }));
+  card.appendChild(h('p', { class: 'hint', text: 'A ser elaborado em articulação com os professores do ensino de classe comum. Escolha os conteúdos e habilidades da BNCC de cada componente; o detalhamento sai no Anexo I da impressão.' }));
   var anoSel = h('select', { class: 'ctl', style: 'max-width:200px' }, [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return h('option', { value: n, text: n + 'º ano', selected: n === anoBncc }); }));
   anoSel.addEventListener('change', function () { anoBncc = Number(anoSel.value); selecao = {}; desenharComponentes(); });
   var total = plano.blocos.filter(function (b) { return !(b.meta && b.estrategias && b.recursos && b.avaliacao); }).length;
@@ -424,12 +678,13 @@ function desenharComponentes() {
   var progresso = h('div', { id: 'progBox', style: 'display:none' }, h('div', { class: 'hint', id: 'progTxt' }), h('div', { class: 'progress' }, h('i', { id: 'progBar' })), h('button', { class: 'btn small', text: 'Parar', onclick: function () { cancelarIA = true; } }));
   card.appendChild(progresso);
   card.appendChild(h('div', { class: 'tabs', role: 'tablist' }, ORDEM.map(function (c) {
-    return h('button', { class: 'tab', role: 'tab', 'aria-selected': c === tabAtual ? 'true' : 'false', onclick: function () { tabAtual = c; desenharComponentes(); } }, c, contar(c) ? h('span', { class: 'n', text: contar(c) }) : null);
+    return h('button', { class: 'tab', role: 'tab', 'aria-selected': c === tabAtual ? 'true' : 'false', onclick: function () { tabAtual = c; desenharComponentes(); } }, rotComp(c), contar(c) ? h('span', { class: 'n', text: contar(c) }) : null);
   })));
   card.appendChild(h('div', { id: 'pickerBox' }));
   card.appendChild(h('div', { id: 'blocosBox' }));
   desenharPicker();
   desenharBlocos();
+  desenharAvaliacao();
 }
 
 /* ---------- seleção de conteúdos e habilidades ---------- */
@@ -453,7 +708,7 @@ function desenharPicker() {
   busca.addEventListener('input', function () { buscaPick = busca.value; desenharArvore(); });
   var tree = h('div', { class: 'tree', id: 'tree' });
   box.appendChild(h('div', { class: 'picker' },
-    h('div', { class: 'bar' }, h('strong', { text: 'Adicionar da BNCC · ' + tabAtual + ' · ' + anoBncc + 'º ano' }), h('span', { style: 'flex:1' }), h('span', { class: 'hint', id: 'picCount', text: itens.length + ' habilidades' })),
+    h('div', { class: 'bar' }, h('strong', { text: 'Adicionar da BNCC · ' + rotComp(tabAtual) + ' · ' + anoBncc + 'º ano' }), h('span', { style: 'flex:1' }), h('span', { class: 'hint', id: 'picCount', text: itens.length + ' habilidades' })),
     busca, h('div', { style: 'height:8px' }), tree,
     h('div', { class: 'foot' },
       h('span', { id: 'selCount', class: 'hint' }), h('span', { class: 'sp' }),
@@ -579,7 +834,7 @@ function gerarBloco(b, modo, silencioso) {
   if (btn) { btn.disabled = true; btn.innerHTML = ''; btn.appendChild(h('span', { class: 'busy' })); btn.appendChild(document.createTextNode(' Gerando…')); }
   if (err) err.textContent = '';
   iaAtiva[b.id] = true;
-  return srv('gerarComIA', { aluno: plano.aluno, perfil: plano.perfil, bloco: b, campos: campos }).then(function (r) {
+  return srv('gerarComIA', { aluno: { anoEscolar: plano.aluno.anoEscolar, periodo: plano.aluno.periodo }, perfil: plano.perfil, bloco: b, campos: campos }).then(function (r) {
     campos.forEach(function (k) { if (r[k]) b[k] = r[k]; });
     marcarSujo(); iaAtiva[b.id] = false;
     var el = $('#blk-' + b.id);
@@ -620,28 +875,178 @@ function completarTodos() {
   });
 }
 
-/* ---------- impressão ---------- */
-function imprimir() {
-  var a = plano.aluno, pa = $('#printArea'); pa.innerHTML = '';
-  pa.appendChild(h('h1', { text: 'PLANO DE ATENDIMENTO EDUCACIONAL ESPECIALIZADO (PAEE) – ' + a.anoLetivo }));
-  pa.appendChild(h('h1', { text: '5. ADAPTAÇÕES NECESSÁRIAS NA SALA COMUM (CURRICULARES) – ' + a.periodo.toUpperCase() }));
-  pa.appendChild(h('table', { class: 'info' },
-    h('tr', null, h('td', { class: 'k', text: 'Estudante' }), h('td', { text: a.nome }), h('td', { class: 'k', text: 'Ano escolar' }), h('td', { text: a.anoEscolar })),
-    h('tr', null, h('td', { class: 'k', text: 'Escola' }), h('td', { text: a.escola }), h('td', { class: 'k', text: 'Período' }), h('td', { text: a.periodo + ' ' + a.anoLetivo })),
-    h('tr', null, h('td', { class: 'k', text: 'Professor(a) AEE' }), h('td', { text: a.professorAEE }), h('td', { class: 'k', text: '' }), h('td', { text: '' }))));
+/* ---------- impressão (mesmo layout do documento oficial do PAEE) ---------- */
+function dataBR(iso) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(iso || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : String(iso || ''); }
+function cx(on) { return on ? '☑' : '☐'; }
+function pT(larg, cls) {
+  var t = h('table', { class: 'doc' + (cls ? ' ' + cls : '') });
+  if (larg) t.appendChild(h('colgroup', null, larg.map(function (w) { return h('col', { style: 'width:' + w + '%' }); })));
+  return t;
+}
+function pL(pai, cels) { // cels: [{c: conteúdo, cls, span, rows}] ou texto
+  var tr = h('tr');
+  cels.forEach(function (c) {
+    if (typeof c === 'string' || (c && c.nodeType)) c = { c: c };
+    var td = h('td', { class: c.cls || '', colspan: c.span || null, rowspan: c.rows || null });
+    add(td, c.c); tr.appendChild(td);
+  });
+  pai.appendChild(tr); return tr;
+}
+function pDiv(txt, cls) { return h('div', { class: cls || '', text: txt }); }
+
+function montarImpressao() {
+  var a = plano.aluno, o = plano.organizacao, s = plano.srm, av = plano.avaliacao, pf = plano.perfil, prof = o.profissionais;
+  var pa = $('#printArea'); pa.innerHTML = '';
+  var per = norm(a.periodo), trim = per.indexOf('trimestre') >= 0, sem = per.indexOf('semestre') >= 0;
+
+  pa.appendChild(h('div', { class: 'ph' }, h('img', { class: 'brasao', src: 'img/brasao-ro.png', alt: '' }),
+    h('div', { class: 'pt', text: 'PLANO DE ATENDIMENTO DO ALUNO PÚBLICO-ALVO DA EDUCAÇÃO ESPECIAL MATRICULADO NA REDE ESTADUAL DE ENSINO DO ESTADO DE RONDÔNIA' })));
+  function rot(r, v) { return h('div', null, r, h('div', { class: 'v', text: v || ' ' })); }
+
+  /* 1. Identificação */
+  var t1 = pT([65, 14, 21]);
+  pL(t1, [{ c: '1. IDENTIFICAÇÃO:', span: 3, cls: 'band' }]);
+  pL(t1, [rot('Nome:', a.nome), rot('Data de Nascimento:', dataBR(a.nascimento)),
+    { c: ['Período de execução do plano:', pDiv(cx(trim) + ' Trimestral'), pDiv(cx(sem) + ' Semestral')] }]);
+  pL(t1, [rot('Escola:', a.escola), rot('Ano Escolar:', a.anoEscolar), rot('Data da elaboração:', a.dataElaboracao)]);
+  pL(t1, [rot('Professor de Sala de Recursos Multifuncionais:', a.professorAEE),
+    { span: 2, c: [rot('Profissional de apoio/cuidador (quando houver):', a.cuidador), rot('Intérprete de LIBRAS (quando houver):', a.interprete)] }]);
+  pa.appendChild(t1);
+
+  /* 2. Histórico */
+  var t2 = pT([100]);
+  pL(t2, [{ c: '2. BREVE HISTÓRICO DO ALUNO E SUAS NECESSIDADES IDENTIFICADAS NA AVALIAÇÃO:', cls: 'band' }]);
+  pL(t2, [{ c: plano.historico || '', cls: 'pw just min' }]);
+  pa.appendChild(t2);
+
+  /* 3. Organização do atendimento */
+  function lin(on, texto) { return pDiv(cx(on) + ' ' + texto); }
+  function linV(on, texto, valor) { return h('div', null, cx(on) + ' ' + texto + ' ', valor ? h('b', { text: valor }) : h('span', { class: 'blank' })); }
+  var t3 = pT([31, 69]);
+  pL(t3, [{ c: '3. ORGANIZAÇÃO DO ATENDIMENTO:', span: 2, cls: 'band' }]);
+  pL(t3, ['LOCAL DO AEE', { c: [lin(o.local === 'propria', 'Sala de Recursos Multifuncionais da própria Escola.'),
+    lin(o.local === 'outra', 'Sala de Recursos Multifuncionais de outra Escola.'),
+    h('div', { class: 'ind' }, 'Qual Instituição especializada? ', o.localOutra ? h('b', { text: o.localOutra }) : null)] }]);
+  pL(t3, ['FREQUÊNCIA SEMANAL', { c: [lin(o.frequencia === '1', '1 vez na Sala de Recursos Multifuncionais.'),
+    lin(o.frequencia === '2', '2 vezes na Sala de Recursos Multifuncionais.'),
+    lin(o.frequencia === '3', '3 vezes na Sala de Recursos Multifuncionais.'),
+    linV(o.frequencia === 'outras', 'Outras. Quantas?', o.frequenciaOutras)] }]);
+  pL(t3, ['TEMPO DE ATENDIMENTO', { c: [lin(o.tempo === '2h', '2 horas por dia.'), lin(o.tempo === '4h', '4 horas por dia.'),
+    linV(o.tempo === 'outras', 'Outras. Quantas?', o.tempoOutras)] }]);
+  pL(t3, ['FORMA DE ATENDIMENTO', { c: [lin(o.forma === 'individual', 'Individual em Sala de Recursos Multifuncionais.'),
+    lin(o.forma === 'grupo', 'Em grupo na Sala de Recursos Multifuncionais.'),
+    linV(o.forma === 'outra', 'Outra forma. Qual?', o.formaOutra)] }]);
+  pL(t3, [{ c: ['OUTROS PROFISSIONAIS ENVOLVIDOS', pDiv('(fora da escola)')] }, { c: [lin(prof.fono, 'Fonoaudiologia'), lin(prof.psico, 'Psicologia'),
+    lin(prof.social, 'Assistência Social'), linV(prof.medica, 'Área médica. Qual?', prof.medicaQual), linV(prof.outro, 'Outro. Qual?', prof.outroQual)] }]);
+  pL(t3, [{ c: 'AÇÕES NECESSÁRIAS PARA ATENDER AS NECESSIDADES EDUCACIONAIS ESPECIAIS:', span: 2 }]);
+  function acao(titulo, x) { return h('div', { class: 'acao' }, pDiv(cx(x.on) + ' ' + titulo, 'ah'), pDiv(x.on ? x.texto : '', 'pw')); }
+  pL(t3, [{ span: 2, c: [acao('No âmbito da escola:', o.acoes.escola), acao('No âmbito da família:', o.acoes.familia), acao('No âmbito social:', o.acoes.social)] }]);
+  pa.appendChild(t3);
+
+  /* 4. Atendimento em SRM */
+  function area(titulo, x) { return h('div', null, pDiv(cx(x.on) + ' ' + titulo, 'ah'), pDiv(x.on ? x.texto : '', 'pw just')); }
+  var t4 = pT([31, 69]);
+  pL(t4, [{ c: '4. ATENDIMENTO EM SALA DE RECURSOS MULTIFUNCIONAIS:', span: 2, cls: 'band' }]);
+  pL(t4, [{ c: 'ÁREAS A SEREM TRABALHADAS (Apontar os objetivos que pretende alcançar com o aluno, em cada área no AEE)', rows: 3 }, { c: area('Cognitiva:', s.areas.cognitiva) }]);
+  pL(t4, [{ c: area('Motora:', s.areas.motora) }]);
+  pL(t4, [{ c: area('Social:', s.areas.social) }]);
+  pL(t4, [{ c: ['TIPO DE ATIVIDADES OFERECIDAS', pDiv('(Apontar os tipos de atividades próprias do AEE que pretende desenvolver com o aluno)')] },
+    { c: TIPOS.map(function (t) { return lin(s.tipos[t[0]], t[1]); }).concat([linV(s.tipos.outras, 'Outras? Quais:', s.tipos.outrasQuais)]) }]);
+  pa.appendChild(t4);
+  var t4b = pT([42, 58]);
+  pL(t4b, [{ c: [pDiv('NECESSIDADES EDUCACIONAIS IDENTIFICADAS:'), pDiv(pf.necessidades, 'pw just')], cls: 'min' },
+    { c: [pDiv('ÁREAS DE INTERESSES OU TALENTO:'), pDiv(pf.interesses, 'pw just')] }]);
+  pa.appendChild(t4b);
+  var t4c = pT([33, 33, 34]);
+  pL(t4c, [{ c: ['METODOLOGIA DE TRABALHO', pDiv('(Descrever o plano de ação metodológico utilizado com o aluno no AEE)')], cls: 'ctr' },
+    { c: ['RECURSOS MATERIAIS E EQUIPAMENTOS NECESSÁRIOS', pDiv('(Descrever os recursos/equipamentos que serão produzidos e utilizados para o aluno no AEE)')], cls: 'ctr' },
+    { c: ['CRITÉRIOS DE AVALIAÇÃO', pDiv('(Pontuar os critérios que serão utilizados para avaliar o desempenho do aluno no AEE)')], cls: 'ctr' }]);
+  pL(t4c, [{ c: s.metodologia, cls: 'pw just min' }, { c: s.recursos, cls: 'pw just' }, { c: s.criterios, cls: 'pw just' }]);
+  pa.appendChild(t4c);
+
+  /* 5. Adaptações curriculares (resumo; o detalhamento vai no anexo) */
+  var t5 = pT([100]);
+  pL(t5, [{ c: '5. ADAPTAÇÕES NECESSÁRIAS NA SALA COMUM (CURRICULARES):', cls: 'band' }]);
+  pL(t5, ['A ser elaborado em articulação com os professores do ensino de classe comum.']);
+  pa.appendChild(t5);
+  var t5b = pT([16, 24, 26, 14, 20]);
+  pL(t5b, [{ c: ['ÁREA DE CONHECIMENTO', pDiv('(Componentes curriculares)')], cls: 'ctr' },
+    { c: ['PRINCIPAIS OBJETIVOS E METAS', pDiv('(Habilidades referentes ao currículo)')], cls: 'ctr' },
+    { c: 'ESTRATÉGIAS', cls: 'ctr' }, { c: 'MATERIAL DE APOIO/ RECURSOS', cls: 'ctr' }, { c: 'INSTRUMENTOS E FORMAS DE AVALIAÇÃO', cls: 'ctr' }]);
+  pL(t5b, [{ c: 'As adaptações necessárias na sala de aula comum estão no anexo I deste documento, com a descrição por disciplina e/ou observações, quando necessárias.', span: 5, cls: 'min' }]);
+  pa.appendChild(t5b);
+
+  /* 6. Avaliação (resumo; o texto completo vai no anexo) */
+  var t6 = pT([100]);
+  pL(t6, [{ c: '6. AVALIAÇÃO AO FINAL DA APLICAÇÃO DO PLANO:', cls: 'band' }]);
+  pL(t6, ['AVALIAÇÃO DO PERÍODO (RELATÓRIO FINAL) - No final do período, descrever as conquistas do aluno e quais objetivos foram alcançados no AEE e no seu desenvolvimento escolar como um todo.']);
+  pL(t6, ['A avaliação está descrita no final deste plano.']);
+  pL(t6, [{ c: ['RECOMENDAÇÕES FINAIS:', pDiv('As recomendações finais estão no final deste plano.')] }]);
+  pL(t6, ['DATA:']);
+  pL(t6, [{ c: 'ASSINATURA DO PROFESSOR DO AEE:', cls: 'sig' }]);
+  pL(t6, [{ c: 'ASSINATURA DO COORDENADOR PEDAGÓGICO:', cls: 'sig' }]);
+  pa.appendChild(t6);
+  pa.appendChild(h('div', { class: 'obsbox' }, h('b', { text: 'OBSERVAÇÃO' }), ':',
+    pDiv('· O Plano do AEE é documento comprobatório de que a escola institucionalmente reconhece a matrícula do estudante público-alvo da educação especial e assegura o atendimento de suas especificidades educacionais – Resolução nº 04/2009'),
+    pDiv('· O Plano Individual do aluno consiste em uma proposta de intervenção para favorecer o desenvolvimento do aluno no contexto geral da escola, dessa forma sua elaboração só é possível após o diagnóstico inicial do aluno')));
+
+  /* Anexo I: seção 5 detalhada por componente */
+  pa.appendChild(h('div', { class: 'brk' }));
+  var tA = pT([100]);
+  pL(tA, [{ c: '5. ADAPTAÇÕES NECESSÁRIAS NA SALA COMUM (CURRICULARES):', cls: 'band ctr' }]);
+  pL(tA, [{ c: 'A ser elaborado em articulação com os professores do ensino de classe comum.', cls: 'ctr' }]);
+  pa.appendChild(tA);
+  var primeiro = true;
   ORDEM.forEach(function (c) {
     var bl = plano.blocos.filter(function (b) { return b.componente === c; }); if (!bl.length) return;
-    pa.appendChild(h('h2', { text: c }));
-    var t = h('table', null, h('colgroup', null, [14, 30, 26, 14, 16].map(function (w) { return h('col', { style: 'width:' + w + '%' }); })),
-      h('tr', null, ['Referência / Conteúdo', 'Objetivos e metas (BNCC)', 'Estratégias', 'Material de apoio / recursos', 'Instrumentos e formas de avaliação'].map(function (x) { return h('th', { text: x }); })));
+    var t = pT([14, 26, 28, 14, 18], primeiro ? '' : 'gap');
+    var th = h('thead'); t.appendChild(th);
+    pL(th, [{ c: primeiro ? ['ÁREA DE CONHECIMENTO', pDiv(rotComp(c))] : rotComp(c), span: 5, cls: 'cb' }]);
+    pL(th, [{ c: ['Referência no material didático', pDiv('Conteúdo')], cls: 'ch' },
+      { c: ['PRINCIPAIS OBJETIVOS E METAS', pDiv('(Habilidades referentes ao currículo)')], cls: 'ch ctr' },
+      { c: 'ESTRATÉGIAS', cls: 'ch ctr' }, { c: 'MATERIAL DE APOIO/RECURSOS', cls: 'ch ctr' }, { c: 'INSTRUMENTOS E FORMAS DE AVALIAÇÃO', cls: 'ch ctr' }]);
     bl.forEach(function (b) {
-      var hab = b.habilidades.map(function (x) { return '(' + x.codigo + ') ' + x.texto; }).join('\n') + (b.meta ? '\n\n► META: ' + b.meta : '');
-      t.appendChild(h('tr', null, [b.referencia, hab, b.estrategias, b.recursos, b.avaliacao].map(function (x) { return h('td', { text: x || '' }); })));
+      var hab = b.habilidades.map(function (x) { return '(' + x.codigo + ') ' + x.texto; }).join('\n') + (b.meta ? '\n\n► META PARA O ESTUDANTE: ' + b.meta : '');
+      pL(t, [{ c: b.referencia || b.objeto || '', cls: 'pw' }, { c: hab, cls: 'pw' }, { c: b.estrategias || '', cls: 'pw' }, { c: b.recursos || '', cls: 'pw' }, { c: b.avaliacao || '', cls: 'pw' }]);
     });
-    pa.appendChild(t);
+    pa.appendChild(t); primeiro = false;
   });
-  if (plano.observacoes) { pa.appendChild(h('h2', { text: 'Observações' })); pa.appendChild(h('p', { text: plano.observacoes, style: 'white-space:pre-wrap' })); }
-  setTimeout(function () { window.print(); }, 100);
+  var tO = pT([100], 'gap');
+  pL(tO, [{ c: 'Observações', cls: 'cb' }]);
+  pL(tO, [{ c: plano.observacoes || '', cls: 'pw min' }]);
+  pa.appendChild(tO);
+
+  /* Anexo: avaliação ao final da aplicação do plano */
+  var tF = pT([100], 'gap');
+  pL(tF, [{ c: 'AVALIAÇÃO AO FINAL DA APLICAÇÃO DO PLANO:', cls: 'fin v' }]);
+  pL(tF, [{ c: 'AVALIAÇÃO DO PERÍODO (RELATÓRIO FINAL) - No final do período, descrever as conquistas do aluno e quais objetivos foram alcançados no AEE e no seu desenvolvimento escolar como um todo.', cls: 'fin' }]);
+  ORDEM.forEach(function (c) {
+    var tx = (av.porComponente || {})[c];
+    if (!tx || !String(tx).trim() || !plano.blocos.some(function (b) { return b.componente === c; })) return;
+    pL(tF, [{ c: rotComp(c), cls: 'cb' }]);
+    pL(tF, [{ c: tx, cls: 'pw just' }]);
+  });
+  pL(tF, [{ c: 'Avaliação Geral:', cls: 'cl' }]);
+  pL(tF, [{ c: av.geral || '', cls: 'pw just min' }]);
+  pL(tF, [{ c: 'RECOMENDAÇÕES FINAIS:', cls: 'cl' }]);
+  pL(tF, [{ c: av.recomendacoes || '', cls: 'pw just min' }]);
+  pL(tF, ['DATA: ' + dataBR(av.data)]);
+  pL(tF, [{ c: 'ASSINATURA DO PROFESSOR DO AEE:', cls: 'sig' }]);
+  pL(tF, [{ c: 'ASSINATURA DO COORDENADOR PEDAGÓGICO:', cls: 'sig' }]);
+  pa.appendChild(tF);
+}
+function imprimir() {
+  montarImpressao();
+  var nome = String(plano.aluno.nome || '').replace(/[\\"\r\n]+/g, ' ').trim();
+  var st = $('#printFooter');
+  if (!st) { st = h('style', { id: 'printFooter' }); document.head.appendChild(st); }
+  st.textContent = '@page{@bottom-left{content:"Página " counter(page) " de " counter(pages) " - ' + nome + '";font:9pt Arial,sans-serif}}';
+  var tituloAntigo = document.title;
+  document.title = 'PAEE - ' + (nome || 'Estudante') + ' - ' + (plano.aluno.periodo || '') + ' ' + (plano.aluno.anoLetivo || '');
+  window.addEventListener('afterprint', function volta() { document.title = tituloAntigo; window.removeEventListener('afterprint', volta); });
+  var im = $('#printArea img');
+  function go() { setTimeout(function () { window.print(); }, 100); }
+  if (im && !im.complete) { im.onload = im.onerror = go; } else go();
 }
 
 init();
