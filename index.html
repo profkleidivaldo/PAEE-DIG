@@ -212,7 +212,7 @@ function add(el, c) {
 }
 /* ---- API (Google Apps Script) ---- */
 /* >>> EDITE AQUI: cole a URL /exec da sua implantação e o mesmo valor de API_TOKEN das Propriedades do script <<< */
-var API_URL = 'https://script.google.com/macros/s/AKfycbyAMUmUljCJJBE5u8YIq9nFUGMziCxbFU0z0KScIxU1Fu1nfraRJOEqXYCKI0MkkkaUSw/exec';
+var API_URL = 'https://script.google.com/macros/s/AKfycbymfiWScQIJ28fczul6a-xzpDffOiqWkg79w74wSk0eFZEARmIEgda8hCspF2ITkDio/exec';
 var API_TOKEN = '12345';
 
 function srv(fn) {
@@ -313,7 +313,7 @@ function planoNovo() {
       metodologia: '', recursos: '', criterios: ''
     },
     blocos: [], observacoes: '',
-    avaliacao: { porComponente: {}, geral: '', recomendacoes: '', data: '' }
+    avaliacao: { geral: '', recomendacoes: '', data: '' }
   };
 }
 function anoNumero(txt) { var m = /(\d)/.exec(txt || ''); return m ? Number(m[1]) : 4; }
@@ -635,29 +635,11 @@ function desenharEditor() {
   /* 6. Avaliação ao final da aplicação do plano */
   app.appendChild(h('div', { class: 'card', id: 's6' }, h('h2', { text: '6. Avaliação ao final da aplicação do plano' }),
     h('p', { class: 'hint', text: 'Avaliação do período (relatório final): no final do período, descreva as conquistas do aluno e quais objetivos foram alcançados no AEE e no seu desenvolvimento escolar como um todo.' }),
-    h('div', { id: 'avalComp' }),
     h('div', { class: 'mt' }, campoTexto('Avaliação geral', av, 'geral', { rows: 8, ia: 'avaliacaoGeral', ph: 'Cole aqui suas anotações: a IA corrige a ortografia e deixa o texto mais pedagógico.' })),
     h('div', { class: 'mt' }, campoTexto('Recomendações finais', av, 'recomendacoes', { rows: 6, ia: 'recomendacoes' })),
     h('div', { class: 'grid g3 mt' }, campoTexto('Data', av, 'data', { linha: true, tipo: 'date' })),
     h('p', { class: 'hint', style: 'margin-top:8px', text: 'As assinaturas do professor do AEE e do coordenador pedagógico saem em branco na impressão.' })));
-  desenharAvaliacao();
   atualizarStatus();
-}
-
-/* avaliação por componente curricular: só aparecem os componentes que têm conteúdo na seção 5 */
-function desenharAvaliacao() {
-  var box = $('#avalComp'); if (!box) return;
-  box.innerHTML = '';
-  var comps = ORDEM.filter(function (c) { return contar(c) > 0; });
-  if (!comps.length) { box.appendChild(h('p', { class: 'hint', text: 'Adicione conteúdos na seção 5 para escrever também a avaliação por componente curricular (opcional).' })); return; }
-  box.appendChild(h('div', { class: 'hint', text: 'Avaliação por componente curricular (opcional):' }));
-  comps.forEach(function (c) {
-    var objs = plano.blocos.filter(function (b) { return b.componente === c; }).map(function (b) { return b.objeto || b.referencia || ''; }).filter(Boolean).join('; ');
-    box.appendChild(h('div', { style: 'margin-top:8px' }, campoTexto(rotComp(c), plano.avaliacao.porComponente, c, {
-      rows: 4, ia: 'avaliacaoComponente',
-      extra: function () { return 'Componente curricular: ' + rotComp(c) + '. Conteúdos trabalhados: ' + objs; }
-    })));
-  });
 }
 
 function contar(comp) { return plano.blocos.filter(function (b) { return b.componente === comp; }).length; }
@@ -684,7 +666,6 @@ function desenharComponentes() {
   card.appendChild(h('div', { id: 'blocosBox' }));
   desenharPicker();
   desenharBlocos();
-  desenharAvaliacao();
 }
 
 /* ---------- seleção de conteúdos e habilidades ---------- */
@@ -1020,12 +1001,6 @@ function montarImpressao() {
   var tF = pT([100], 'gap');
   pL(tF, [{ c: 'AVALIAÇÃO AO FINAL DA APLICAÇÃO DO PLANO:', cls: 'fin v' }]);
   pL(tF, [{ c: 'AVALIAÇÃO DO PERÍODO (RELATÓRIO FINAL) - No final do período, descrever as conquistas do aluno e quais objetivos foram alcançados no AEE e no seu desenvolvimento escolar como um todo.', cls: 'fin' }]);
-  ORDEM.forEach(function (c) {
-    var tx = (av.porComponente || {})[c];
-    if (!tx || !String(tx).trim() || !plano.blocos.some(function (b) { return b.componente === c; })) return;
-    pL(tF, [{ c: rotComp(c), cls: 'cb' }]);
-    pL(tF, [{ c: tx, cls: 'pw just' }]);
-  });
   pL(tF, [{ c: 'Avaliação Geral:', cls: 'cl' }]);
   pL(tF, [{ c: av.geral || '', cls: 'pw just min' }]);
   pL(tF, [{ c: 'RECOMENDAÇÕES FINAIS:', cls: 'cl' }]);
